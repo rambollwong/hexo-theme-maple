@@ -14,9 +14,18 @@
       </h1>
       <div>
         <section class="flex items-center gap-3 text-sm">
+<%
+var postedDate = date(page.date, "YYYY-MM-DD");
+var updatedSrc = page.updatedate || page.updated;
+var updatedDate = date(updatedSrc, "YYYY-MM-DD");
+%>
           <span class="flex items-center gap-1">
             <iconify-icon width="18" icon="carbon-calendar" ></iconify-icon>
-            <time><%- date(page.updated, "YYYY-MM-DD") %></time>
+            <time><%= __('post_posted') %> <%- postedDate %></time>
+            <% if (postedDate !== updatedDate) { %>
+              <span class="text-gray-400">·</span>
+              <time><%= __('post_updated') %> <%- updatedDate %></time>
+            <% } %>
           </span>
           <span class="text-gray-400">·</span>
           <span class="flex items-center gap-1">
